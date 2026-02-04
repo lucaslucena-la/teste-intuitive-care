@@ -35,7 +35,7 @@ def load_to_postgres():
         df_fatos['valor_despesa'] = pd.to_numeric(df_fatos['valor_despesa'], errors='coerce').fillna(0)
 
         # Preparação Agregados 
-        df_agg.columns = ['razao_social', 'uf', 'total_despesa', 'media_trimestral', 'desvio_padrao']
+        df_agg.columns = ['razao_social', 'uf', 'total_despesas', 'media_trimestral', 'desvio_padrao']
 
         with engine.connect() as conn:
             print("Limpando tabelas anteriores...")

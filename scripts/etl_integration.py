@@ -37,7 +37,6 @@ def get_last_3_quarters():
         return []
 
 def download_and_extract():
-    """1.2. Baixa e extrai os arquivos ZIP automaticamente."""
     
     os.makedirs(RAW_DIR, exist_ok=True)
     os.makedirs(EXTRACT_DIR, exist_ok=True)

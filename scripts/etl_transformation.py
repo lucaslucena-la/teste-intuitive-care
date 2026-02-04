@@ -4,15 +4,8 @@ import io
 import os
 import re
 
-# ==================================================
-# CORREÇÃO DE PROBLEMAS DE ENCODING (MOJIBAKE)
-# ==================================================
-
 def corrigir_mojibake(texto):
-    """
-    Corrige textos latin-1 que foram interpretados como UTF-8.
-    Ex: 'SAÃDE' -> 'SAÚDE'
-    """
+
     if pd.isna(texto) or not isinstance(texto, str):
         return texto
     try:
@@ -21,17 +14,8 @@ def corrigir_mojibake(texto):
         return texto
 
 
-# ==================================================
-# LIMPEZA DE TEXTO PARA EXIBIÇÃO (PRESERVA ACENTOS)
-# ==================================================
-
 def limpar_texto_exibicao(texto):
-    """
-    Limpa texto mantendo fidelidade ao dado original:
-    - corrige encoding quebrado
-    - remove caracteres invisíveis
-    - remove espaços duplicados
-    """
+
     if pd.isna(texto) or not isinstance(texto, str):
         return "Operadora não identificada"
 
@@ -48,11 +32,6 @@ def limpar_texto_exibicao(texto):
 
     return texto
 
-
-# ==================================================
-# VALIDAÇÃO BÁSICA DE CNPJ
-# ==================================================
-
 def validar_cnpj_basico(cnpj):
     if pd.isna(cnpj):
         return None
@@ -61,11 +40,6 @@ def validar_cnpj_basico(cnpj):
     num = num.replace('.0', '')
 
     return num.zfill(14) if len(num) >= 11 else None
-
-
-# ==================================================
-# PIPELINE PRINCIPAL
-# ==================================================
 
 def run_transformation():
     print("--- ETAPA 2: TRANSFORMAÇÃO, VALIDAÇÃO E ENRIQUECIMENTO ---")
