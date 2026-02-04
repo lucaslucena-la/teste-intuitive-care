@@ -1,0 +1,13 @@
+# ETL & Scraping
+requests==2.31.0
+beautifulsoup4==4.12.3
+pandas==2.2.0
+openpyxl==3.1.2
+
+# Banco de Dados
+sqlalchemy
+psycopg2-binary
+
+# API
+fastapi
+uvicorn[standard]

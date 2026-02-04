@@ -1,0 +1,46 @@
+services:
+  db:
+    image: postgres:15
+    container_name: intuitive_postgres
+    environment:
+      POSTGRES_DB: intuitive_care_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/init:/docker-entrypoint-initdb.d
+    ports:
+      - "5432:5432"
+
+  etl:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: intuitive_etl
+    depends_on:
+      - db
+    environment:
+      SQLALCHEMY_DATABASE_URL: postgresql://postgres:postgres@db:5432/intuitive_care_db
+    command: >
+      sh -c "
+      python scripts/etl_integration.py &&
+      python scripts/etl_transformation.py &&
+      python scripts/etl_aggregation.py &&
+      python scripts/database_load.py
+      "
+
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: intuitive_api
+    depends_on:
+      - etl
+    environment:
+      SQLALCHEMY_DATABASE_URL: postgresql://postgres:postgres@db:5432/intuitive_care_db
+    ports:
+      - "8000:8000"
+    command: uvicorn backend.main:app --host 0.0.0.0 --port 8000
+
+volumes:
+  postgres_data:
